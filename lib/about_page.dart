@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------
-//  DARK THEME COLORS (profile page jaise hi)
+//  DARK THEME COLORS (same as profile page)
 // ---------------------------------------------------------------------------
 const Color _bg = Color(0xFF0D0A22);
 const Color _top = Color(0xFF1A1250);
@@ -108,11 +108,11 @@ class AboutPage extends StatelessWidget {
                         const _SectionTitle('Who We Are'),
                         const _InfoCard(
                           child: Text(
-                            'SparkClean apartment residents ke liye bani ek '
-                            'easy cleaning booking app hai. Bas service chuno, '
-                            'date aur time select karo, package pasand karo '
-                            'aur booking confirm karo. Baaki kaam hamare '
-                            'trained professionals sambhal lete hain.',
+                            'SparkClean is an easy cleaning booking app '
+                            'built for apartment residents. Just choose a '
+                            'service, select a date and time, pick a '
+                            'package and confirm your booking. Our trained '
+                            'professionals take care of the rest.',
                             style: TextStyle(
                               color: Colors.white70,
                               fontSize: 13.5,
@@ -136,25 +136,25 @@ class AboutPage extends StatelessWidget {
                               _Feature(
                                 icon: Icons.verified_user_rounded,
                                 title: 'Trusted Professionals',
-                                sub: 'Verified aur trained cleaning staff',
+                                sub: 'Verified and trained cleaning staff',
                               ),
                               _Sep(),
                               _Feature(
                                 icon: Icons.eco_rounded,
                                 title: 'Eco-friendly Products',
-                                sub: 'Aapke ghar aur family ke liye safe',
+                                sub: 'Safe for your home and family',
                               ),
                               _Sep(),
                               _Feature(
                                 icon: Icons.shield_rounded,
                                 title: 'Secure & Reliable',
-                                sub: 'Aapka data hamesha safe rehta hai',
+                                sub: 'Your data always stays safe',
                               ),
                               _Sep(),
                               _Feature(
                                 icon: Icons.support_agent_rounded,
                                 title: '24/7 Support',
-                                sub: 'Hum yahan hain jab bhi zaroorat ho',
+                                sub: "We're here whenever you need us",
                               ),
                             ],
                           ),
