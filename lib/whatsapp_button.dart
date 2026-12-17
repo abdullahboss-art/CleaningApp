@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // ---- Put your real WhatsApp number here (country code, digits only) ----
@@ -35,7 +36,7 @@ class _WhatsAppButtonState extends State<WhatsAppButton>
       duration: const Duration(milliseconds: 2200),
     )..repeat();
 
-    // bubble: appears after 1.2s, hides after 5s
+    // bubble: appears after 1.2s, hides after 6s
     Future.delayed(const Duration(milliseconds: 1200), () {
       if (mounted) setState(() => _showBubble = true);
     });
@@ -173,8 +174,14 @@ class _WhatsAppButtonState extends State<WhatsAppButton>
                           ),
                         ],
                       ),
-                      child: const Icon(Icons.chat_rounded,
-                          color: Colors.white, size: 30),
+                      // Real WhatsApp logo
+                      child: const Center(
+                        child: FaIcon(
+                          FontAwesomeIcons.whatsapp,
+                          color: Colors.white,
+                          size: 34,
+                        ),
+                      ),
                     ),
                   ),
                 ),
