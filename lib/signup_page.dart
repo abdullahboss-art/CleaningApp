@@ -62,18 +62,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
   }
 
-  Future<void> _googleSignUp() async {
-    setState(() => _loading = true);
-    try {
-      final user = await AuthService.instance.signInWithGoogle();
-      if (user != null && mounted) _goHome();
-    } catch (e) {
-      if (mounted) _showError(e);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
   // ------------------------------- UI -------------------------------
   @override
   Widget build(BuildContext context) {
@@ -223,53 +211,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     loading: _loading,
                                     onTap: _signUp,
                                   ),
-                                  SizedBox(height: gap + 4),
 
-                                  // ---- social ----
-                                  const Text(
-                                    'or continue with',
-                                    style:
-                                        TextStyle(color: _hint, fontSize: 12.5),
-                                  ),
-                                  const SizedBox(height: 14),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: _SocialButton(
-                                          label: 'Google',
-                                          enabled: !_loading,
-                                          icon: Image.asset(
-                                            'assets/images/Google_image.png',
-                                            height: 22,
-                                            errorBuilder: (_, __, ___) =>
-                                                const Text(
-                                              'G',
-                                              style: TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.w800,
-                                              ),
-                                            ),
-                                          ),
-                                          onTap: _googleSignUp,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: _SocialButton(
-                                          label: 'Apple',
-                                          enabled: true,
-                                          icon: const Icon(Icons.apple,
-                                              size: 26, color: Colors.white),
-                                          onTap: () {
-                                            // TODO: Apple sign-in
-                                          },
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-
-                                  // ---- Login link (Google ke bilkul neeche) ----
+                                  // ---- Login link ----
                                   SizedBox(height: gap + 4),
                                   Wrap(
                                     alignment: WrapAlignment.center,
@@ -428,60 +371,6 @@ class _PrimaryButton extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-//  Dark Google / Apple button
-// ---------------------------------------------------------------------------
-class _SocialButton extends StatelessWidget {
-  const _SocialButton({
-    required this.label,
-    required this.icon,
-    required this.onTap,
-    required this.enabled,
-  });
-
-  final String label;
-  final Widget icon;
-  final VoidCallback onTap;
-  final bool enabled;
-
-  @override
-  Widget build(BuildContext context) {
-    return Opacity(
-      opacity: enabled ? 1 : 0.55,
-      child: Material(
-        color: _field,
-        borderRadius: BorderRadius.circular(14),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: enabled ? onTap : null,
-          child: Container(
-            height: 52,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: _fieldBorder, width: 1.2),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                icon,
-                const SizedBox(width: 8),
-                Text(
-                  label,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
             ),
           ),
         ),
