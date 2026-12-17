@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------
-//  DARK THEME COLORS (baaki app jaise hi)
+//  DARK THEME COLORS (same as the rest of the app)
 // ---------------------------------------------------------------------------
 const Color _bg = Color(0xFF0D0A22);
 const Color _top = Color(0xFF1A1250);
@@ -13,7 +13,7 @@ const Color _accent = Color(0xFF9B7DFF);
 const Color _primary = Color(0xFF6F4FF2);
 const Color _sub = Colors.white60;
 
-// ---- Apni asli contact details yahan daalo ----
+// ---- Put your real contact details here ----
 const String kSupportPhone = '+971 50 123 4567';
 const String kSupportWhatsapp = '+971 50 123 4567';
 const String kSupportEmail = 'support@sparkclean.com';
@@ -26,36 +26,36 @@ class _Faq {
 
 const List<_Faq> _faqs = [
   _Faq(
-    q: 'Booking kaise karun?',
-    a: 'Home par se service chuno, date aur time select karo, phir package '
-        'choose karke Confirm Booking dabao. Booking confirm hote hi aapko '
-        'notification mil jayegi.',
+    q: 'How do I make a booking?',
+    a: 'Choose a service from the Home screen, select a date and time, then '
+        'pick a package and tap Confirm Booking. You will receive a '
+        'notification as soon as your booking is confirmed.',
   ),
   _Faq(
-    q: 'Booking cancel ya reschedule kaise karun?',
-    a: 'Profile me My Bookings kholo, Upcoming tab se apni booking select '
-        'karo aur cancel ya reschedule ka option use karo. Behtar hai ke '
-        'service se kam az kam 4 ghante pehle change karo.',
+    q: 'How do I cancel or reschedule a booking?',
+    a: 'Open My Bookings from your Profile, select your booking from the '
+        'Upcoming tab and use the cancel or reschedule option. It is best to '
+        'make changes at least 4 hours before the service.',
   ),
   _Faq(
-    q: 'Payment kaise hoti hai?',
-    a: 'Aap Cash on Service ya Card Payment chun sakte ho. Cash on Service '
-        'me cleaning ke baad cleaner ko payment karni hoti hai.',
+    q: 'How does payment work?',
+    a: 'You can choose either Cash on Service or Card Payment. With Cash on '
+        'Service, you pay the cleaner after the cleaning is done.',
   ),
   _Faq(
-    q: 'Cleaner late ho jaye to?',
-    a: 'Aap booking details se ya support team se rabta kar sakte ho. Hum '
-        'cleaner ko track karke aapko jald update denge.',
+    q: 'What if the cleaner is late?',
+    a: 'You can check the booking details or contact our support team. We '
+        'will track the cleaner and update you shortly.',
   ),
   _Faq(
-    q: 'Cleaning se khush na hon to?',
-    a: 'Hamari 100% satisfaction policy hai. Service ke 24 ghante ke andar '
-        'support ko batao, hum masla dobara theek karwa denge.',
+    q: 'What if I am not happy with the cleaning?',
+    a: 'We have a 100% satisfaction policy. Let our support team know within '
+        '24 hours of the service and we will make it right.',
   ),
   _Faq(
-    q: 'Kya mera data mehfooz hai?',
-    a: 'Ji haan. Aapki personal information sirf booking aur support ke '
-        'liye use hoti hai aur kisi third party ke saath share nahi ki jati.',
+    q: 'Is my data safe?',
+    a: 'Yes. Your personal information is used only for bookings and support, '
+        'and it is never shared with any third party.',
   ),
 ];
 
@@ -158,7 +158,7 @@ class HelpSupportPage extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Hum madad ke liye hazir hain',
+                                      "We're here to help",
                                       style: TextStyle(
                                         color: Colors.white,
                                         fontSize: 16,
@@ -167,7 +167,7 @@ class HelpSupportPage extends StatelessWidget {
                                     ),
                                     SizedBox(height: 3),
                                     Text(
-                                      '24/7 support, hamesha aapke saath',
+                                      '24/7 support, always by your side',
                                       style: TextStyle(
                                           color: Colors.white70, fontSize: 12.5),
                                     ),
@@ -282,7 +282,7 @@ class HelpSupportPage extends StatelessWidget {
                           child: Column(
                             children: [
                               const Text(
-                                'Abhi bhi madad chahiye?',
+                                'Still need help?',
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
@@ -291,7 +291,7 @@ class HelpSupportPage extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               const Text(
-                                'Hamari team se seedha rabta karo',
+                                'Get in touch with our team directly',
                                 style: TextStyle(color: _sub, fontSize: 13),
                               ),
                               const SizedBox(height: 14),
