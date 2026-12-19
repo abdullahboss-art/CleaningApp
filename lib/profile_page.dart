@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'common.dart';
+import 'login_screen.dart';
 import 'about_page.dart';
 import 'app_settings_page.dart';
 import 'help_support_page.dart';
@@ -20,9 +21,10 @@ const Color _sub = Colors.white60;
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
-  // Logout ke baad poora stack clear hokar seedha Login page khulta hai.
-  // rootNavigator: true isliye taake bottom-nav ke andar ka nested
-  // navigator bhi clear ho jaye.
+  // After logout, the whole stack is cleared and the user lands
+  // directly on the Login screen.
+  // rootNavigator: true also clears the nested navigator inside
+  // the bottom navigation bar.
   Future<void> _logout(BuildContext context) async {
     try {
       await FirebaseAuth.instance.signOut();
@@ -30,8 +32,10 @@ class ProfilePage extends StatelessWidget {
       debugPrint('Logout error: $e');
     }
     if (!context.mounted) return;
-    Navigator.of(context, rootNavigator: true)
-        .pushNamedAndRemoveUntil(Routes.login, (_) => false);
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+      (_) => false,
+    );
   }
 
   @override
@@ -90,7 +94,7 @@ class ProfilePage extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                     child: Column(
                       children: [
-                        // ---- Google user (naam, email, photo) ----
+                        // ---- Google user (name, email, photo) ----
                         StreamBuilder<User?>(
                           stream: FirebaseAuth.instance.userChanges(),
                           initialData: FirebaseAuth.instance.currentUser,
@@ -224,7 +228,7 @@ class ProfilePage extends StatelessWidget {
     );
   }
 
-  // Google photo; na mile ya load na ho to icon dikhata hai
+  // Google photo; shows an icon if missing or if it fails to load
   Widget _avatar(String? photoUrl) {
     const fallback = CircleAvatar(
       radius: 44,
