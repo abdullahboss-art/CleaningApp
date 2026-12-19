@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // ---- Put your real WhatsApp number here (country code, digits only) ----
@@ -7,8 +6,10 @@ const String kWhatsappNumber = '971501234567';
 const String kWhatsappMessage =
     'Hello SparkClean, I need help with a cleaning service.';
 
+// Put the WhatsApp logo image here
+const String kWhatsappImg = 'assets/images/whatsapp.png';
+
 const Color _wa = Color(0xFF25D366);
-const Color _waDark = Color(0xFF128C7E);
 
 class WhatsAppButton extends StatefulWidget {
   const WhatsAppButton({super.key});
@@ -161,11 +162,6 @@ class _WhatsAppButtonState extends State<WhatsAppButton>
                       height: 58,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [_wa, _waDark],
-                        ),
                         boxShadow: [
                           BoxShadow(
                             color: _wa.withAlpha(120),
@@ -174,12 +170,19 @@ class _WhatsAppButtonState extends State<WhatsAppButton>
                           ),
                         ],
                       ),
-                      // Real WhatsApp logo
-                      child: const Center(
-                        child: FaIcon(
-                          FontAwesomeIcons.whatsapp,
-                          color: Colors.white,
-                          size: 34,
+                      // Real WhatsApp logo image
+                      child: ClipOval(
+                        child: Image.asset(
+                          kWhatsappImg,
+                          width: 58,
+                          height: 58,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Container(
+                            color: _wa,
+                            alignment: Alignment.center,
+                            child: const Icon(Icons.chat_rounded,
+                                color: Colors.white, size: 30),
+                          ),
                         ),
                       ),
                     ),
