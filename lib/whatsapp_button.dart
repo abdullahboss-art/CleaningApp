@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // ---- Put your real WhatsApp number here (country code, digits only) ----
-const String kWhatsappNumber = '971501234567';
+const String kWhatsappNumber = '923152635232';
 const String kWhatsappMessage =
     'Hello SparkClean, I need help with a cleaning service.';
 
