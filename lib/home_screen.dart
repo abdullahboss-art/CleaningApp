@@ -5,7 +5,6 @@ import 'app_colors.dart';
 import 'auth_service.dart';
 import 'booking_details_page.dart';
 import 'login_screen.dart';
-import 'whatsapp_button.dart';
 
 // ---------------------------------------------------------------------------
 //  IMAGE PATHS  (sab images assets/images/ folder me rakhni hain)
@@ -177,9 +176,6 @@ class _HomePageState extends State<HomePage> {
         key: _scaffoldKey,
         backgroundColor: _pageBg,
         drawer: _AppDrawer(onLogout: _logout),
-        // WhatsApp button (sirf home page par)
-        floatingActionButton: const WhatsAppButton(),
-        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
         body: Container(
           color: _pageBg,
           child: SafeArea(
@@ -205,8 +201,8 @@ class _HomePageState extends State<HomePage> {
                     width: double.infinity,
                     color: _pageBg, // radius hata diya, flat body
                     child: SingleChildScrollView(
-                      // neeche extra padding: WhatsApp button last card ko na dhake
-                      padding: const EdgeInsets.fromLTRB(18, 8, 18, 100),
+                      // neeche extra padding: apna bottom nav isi ke upar aayega
+                      padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
